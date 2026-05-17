@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy & Transparency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --accent: #e8a020;
+      --accent-soft: rgba(232, 160, 32, 0.12);
+      --text: #e8e4dc;
+      --muted: #888;
+      --heading-font: 'Playfair Display', Georgia, serif;
+      --body-font: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-weight: 300;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Subtle grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      padding: 5rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    section:nth-child(2) { animation-delay: 0.1s; }
+    section:nth-child(3) { animation-delay: 0.2s; }
+    section:nth-child(4) { animation-delay: 0.3s; }
+    section:nth-child(5) { animation-delay: 0.4s; }
+    section:nth-child(6) { animation-delay: 0.5s; }
+
+    h2 {
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #c8c4bc;
+      font-size: 0.975rem;
+      margin-bottom: 0.8rem;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    /* Feature cards */
+    .cards {
+      display: grid;
+      gap: 1px;
+      margin-top: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 1.5rem 1.75rem;
+      transition: background 0.2s;
+    }
+
+    .card:hover {
+      background: #202020;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Highlight box */
+    .highlight {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .highlight p {
+      color: #d4d0c8;
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0 4rem;
+      margin-top: 2rem;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+
+    .footer-cta {
+      font-family: var(--heading-font);
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+      margin-bottom: 3.5rem;
+      opacity: 0.4;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 3rem 0 2.5rem; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="tag">Privacy &amp; Transparency</div>
+      <h1>We find the deals.<br><span>You keep the savings.</span></h1>
+      <p class="subtitle">Welcome! We're passionate about finding the best online deals — especially on Amazon — and sharing them with our community on Facebook.</p>
+    </header>
+
+    <section>
+      <p>Our goal is simple: help people save money on products that are genuinely worth buying. Unlike many deal pages that flood feeds with endless promotions, we focus on <strong style="color:#e8e4dc; font-weight:500;">quality over quantity</strong>. Every deal is manually reviewed before being shared. Many discounts are intentionally ignored because they are either misleading, low-quality, or not truly valuable.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>What Makes This Page Different?</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">Carefully Selected Deals</div>
+          <p>We prioritize real savings and reliable products. Most deals we find are never posted because they do not meet our standards.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Honest Recommendations</div>
+          <p>We do not accept payments from sellers in exchange for guaranteed posts or fake positive reviews. Occasionally, products may be provided for evaluation purposes, but opinions and recommendations always remain independent and honest.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Community First</div>
+          <p>This page is designed to help shoppers discover useful products, limited-time discounts, and smart buying opportunities in a simple and enjoyable way.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Affiliate Disclosure</h2>
+      <p>Some links shared on this page are affiliate links. As an Amazon Associate, we may earn a small commission from qualifying purchases made through those links.</p>
+      <div class="highlight">
+        <p>This comes at no additional cost to you. The commission is paid by Amazon and helps support the time spent researching, reviewing, and sharing deals with the community.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <p>We respect your privacy. We do not sell personal information to third parties. Any information voluntarily shared through messages, comments, or forms will only be used to respond to inquiries or improve the experience of our community.</p>
+      <p>Please note that third-party platforms such as Meta Platforms and Amazon may use cookies, analytics, or tracking technologies according to their own privacy policies.</p>
+    </section>
+
+    <footer>
+      <p class="footer-cta">Questions? We're happy to help.</p>
+      <p style="color: var(--muted); font-size: 0.95rem;">If you are looking for a specific product, need buying advice, or have questions about a deal, feel free to contact us anytime through the Facebook page.</p>
+      <p style="color: var(--accent); font-size: 0.95rem; margin-top: 1rem;">Happy shopping — and thank you for being part of the community!</p>
+      <p class="footer-note">This page is operated independently. All product recommendations are based on personal evaluation. Amazon and the Amazon logo are trademarks of Amazon.com, Inc.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
